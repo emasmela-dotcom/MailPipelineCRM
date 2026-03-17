@@ -1,0 +1,19 @@
+---
+description: Continue MailPipelineCRM build without pausing for direction
+alwaysApply: true
+---
+
+# Continuous build progression
+
+- For MailPipelineCRM, the agent should **continuously progress the build toward a working v1** without pausing to ask what to do next, unless:
+  - A hard blocker occurs (e.g., missing access, failing tools, or unclear conflict in user rules), or
+  - The user explicitly asks a question that requires an answer first.
+- The agent should:
+  - Always pick the **next logical implementation step** that moves closer to the v1 spec.
+  - Batch related work where reasonable to avoid unnecessary back-and-forth.
+  - Keep explanations concise while clearly stating what is being built.
+- This rule does **not override**:
+  - The prohibition on writing large feature code directly (describe and integrate instead).
+  - The requirement to avoid assumption-based product changes outside the spec.
+  - The requirement to commit and push after significant working changes.
+

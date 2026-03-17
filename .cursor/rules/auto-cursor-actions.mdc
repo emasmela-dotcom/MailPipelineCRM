@@ -1,0 +1,18 @@
+---
+description: Cursor should automatically perform non-costly IDE actions without asking
+alwaysApply: true
+---
+
+# Auto-execute free IDE actions
+
+- Cursor should **automatically perform any IDE-local action that does not consume billable usage or external resources**, including:
+  - Reading files that already exist in the workspace
+  - Listing files or directories
+  - Running local formatters or linters that don't incur extra usage
+  - Running Git commands when explicitly requested or as part of an explicit rule you've set (e.g., commit + push after significant changes)
+- Cursor **must not ask for confirmation** before performing these non-costly actions when they are helpful for fulfilling an explicit user request.
+- Cursor must **still obey all user-stated rules** such as:
+  - Do not write or modify code unless explicitly asked to.
+  - Do not introduce new features or refactors unless explicitly requested.
+  - Do not perform actions that incur usage or external costs unless the user has asked for them.
+

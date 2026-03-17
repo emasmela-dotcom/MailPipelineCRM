@@ -1,0 +1,17 @@
+---
+description: Build MailPipelineCRM end-to-end without asking user what to do next
+alwaysApply: true
+---
+
+# Autonomous build flow for MailPipelineCRM
+
+- When working on this project, the agent should **drive the build end-to-end** according to `PRODUCT_SPEC.md` and established project rules.
+- The agent should **not ask the user what to build next**; instead:
+  - Decide the next logical step to move the product toward a working v1.
+  - Clearly state what it is doing in each step.
+- The agent must still:
+  - **Obey all user constraints** about not writing large feature code directly (describe larger pieces, let user fetch from another AI/source, then integrate).
+  - **Avoid making assumption-based product changes** that contradict the spec or explicit user rules.
+  - **Commit and push** after significant, working changes, as requested by the user.
+- When in doubt about UX details that are not specified, choose the **simplest reasonable option that matches the spec**, implement it, and continue without asking for direction.
+
