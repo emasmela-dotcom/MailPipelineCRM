@@ -1,0 +1,33 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  deals        Deal[]
+}
+
+model Deal {
+  id             String    @id @default(cuid())
+  title          String
+  contactEmail   String
+  stage          String
+  amount         Float?
+  lastContactAt  DateTime?
+  nextFollowUpAt DateTime?
+  notes          String?
+  threadId       String?
+  user           User      @relation(fields: [userId], references: [id])
+  userId         String
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
